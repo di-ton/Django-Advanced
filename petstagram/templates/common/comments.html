@@ -1,0 +1,41 @@
+{% load static %}
+
+
+<!-- Start Comments Section -->
+{% for comment in comments %}
+    <div class="comments">
+        <div class="top">
+            <div class="userDetails">
+                <div class="comment-data">
+                    <div class="profilepic">
+                        <div class="profile_img">
+                            <div class="image">
+                                {% if comment.user.profile.profile_picture %}
+                                    <img src="{{ comment.user.profile.profile_picture }}" alt="img8">
+                                {% else %}
+                                    <img src="{% static "images/person.png" %}" alt="img8">
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    <p>
+                        <!-- Link to User Profile Details Page-->
+                        <!-- User First and/or Last Name or username-->
+                        <a href="">{{ comment.user.profile.full_name|default:'anonymous' }}</a>
+                        <!-- User Comment -->
+                        - {{ comment.text }}
+                    </p>
+                </div>
+                <span>
+                    {% if comment.date_and_time_of_publication %}
+                        {{ comment.date_and_time_of_publication|date:"M d, Y, H:i" }}
+                    {% else %}
+                        No date
+                    {% endif %}
+                </span>
+
+            </div>
+        </div>
+    </div>
+{% endfor %}
+<!-- End Comments Section -->
